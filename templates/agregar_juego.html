@@ -1,0 +1,24 @@
+{% extends "maestra.html" %}
+{% block titulo %}Agregar nuevo juego{% endblock %}
+{% block contenido %}
+<div class="py-5">
+  <div class="form-panel">
+    <h2>Agregar nuevo juego</h2>
+    <form method="post" action="{{ url_for('guardar_juego') }}">
+      <label for="nombre">Nombre del juego</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Ej: Hollow Knight" required>
+      
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion" name="descripcion" rows="4" placeholder="Describe el juego..." required></textarea>
+      
+      <label for="precio">Precio ($)</label>
+      <input type="number" id="precio" name="precio" step="0.01" placeholder="19.99" required>
+      
+      <div style="display:flex;gap:.5rem;justify-content:flex-end;margin-top:1rem">
+        <a class="btn btn-outline" href="{{ url_for('juegos') }}">Cancelar</a>
+        <button class="btn" type="submit">Guardar juego</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
